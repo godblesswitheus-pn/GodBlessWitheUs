@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God_Bless_Withe_Us | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #fff; --bg: #000; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Зернистость */
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.04; pointer-events: none; z-index: 1000;
+        }
+
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 5; }
+
+        .container { max-width: 1400px; margin: auto; padding: 0 20px; }
+        
+        #cursor {
+            position: fixed; width: 6px; height: 6px; background: #fff;
+            border-radius: 50%; pointer-events: none; z-index: 2000;
+            mix-blend-difference: difference; transition: transform 0.1s;
+        }
+        /* Скрываем кастомный курсор на тач-устройствах */
+        @media (pointer: coarse) { #cursor { display: none; } }
+
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Адаптивный скролл */
+        .horizontal-container {
+            display: flex; flex-direction: column; width: 100%;
+        }
+        @media (min-width: 768px) {
+            .horizontal-container {
+                flex-direction: row; width: 300vw; height: 100vh;
+                will-change: transform;
+            }
+        }
+
+        .horizontal-item {
+            width: 100%; min-height: 80vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px 20px;
+        }
+        @media (min-width: 768px) {
+            .horizontal-item { width: 100vw; height: 100vh; padding: 0 10vw; }
+        }
+
+        .skill-tag { display: inline-block; transition: transform 0.2s ease-out; }
+
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent; transition: 0.5s;
+        }
+        .text-stroke:hover { -webkit-text-stroke: 1px #fff; color: #fff; }
+
+        #progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 2px;
+            background: #fff; z-index: 1001;
+        }
+
+        .hero-title { font-size: clamp(3.5rem, 12vw, 11rem); line-height: 0.85; }
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+    <div id="cursor"></div>
+    <canvas id="canvas"></canvas>
+
+    <header class="fixed top-0 left-0 w-full p-6 md:p-10 z-[100] flex justify-between items-center mix-blend-difference">
+        <div class="text-lg md:text-xl font-bold tracking-[0.2em]">God_Bless_Withe_Us</div>
+        <div class="text-[8px] md:text-[9px] tracking-[0.5em] opacity-40 uppercase">Armenia / 2026</div>
+    </header>
+
+    <section class="min-h-screen flex items-center relative overflow-hidden">
+        <div class="container relative z-10">
+            <div class="reveal active">
+                <span class="text-[9px] md:text-[10px] tracking-[0.8em] opacity-30 mb-6 block uppercase">Full-Stack Engineer</span>
+                <h1 class="hero-title font-black tracking-tighter uppercase mb-10">
+                    God_Bless<br><span class="text-stroke italic">_Withe_Us</span>
+                </h1>
+                <div class="flex gap-6 md:gap-10 items-center">
+                    <div class="w-12 md:w-20 h-[1px] bg-white/20"></div>
+                    <p class="text-[9px] tracking-[0.4em] opacity-40 uppercase">Scroll to explore</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute right-[-10%] bottom-[-5%] text-[40vw] font-black opacity-[0.02] pointer-events-none italic">01</div>
+    </section>
+
+    <section class="py-20 md:py-40 border-y border-white/5">
+        <div class="container">
+            <h2 class="text-[10px] tracking-[0.8em] opacity-20 mb-20 md:mb-32 uppercase reveal">Weaponry</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20">
+                <div class="space-y-12 md:space-y-24">
+                    <div class="reveal group">
+                        <span class="text-xs opacity-20 block mb-2">/ 01</span>
+                        <h3 class="text-4xl md:text-6xl font-bold tracking-tighter skill-tag uppercase">Next.js 15</h3>
+                        <p class="mt-4 opacity-30 max-w-xs text-xs md:text-sm italic">Scalable SSR/ISR systems & SEO optimization.</p>
+                    </div>
+                    <div class="reveal group">
+                        <span class="text-xs opacity-20 block mb-2">/ 02</span>
+                        <h3 class="text-4xl md:text-6xl font-bold tracking-tighter skill-tag uppercase">Node / Go / C++</h3>
+                        <p class="mt-4 opacity-30 max-w-xs text-xs md:text-sm italic">High-load backends & system programming.</p>
+                    </div>
+                </div>
+                <div class="space-y-12 md:space-y-24 md:mt-40">
+                    <div class="reveal group">
+                        <span class="text-xs opacity-20 block mb-2">/ 03</span>
+                        <h3 class="text-4xl md:text-6xl font-bold tracking-tighter skill-tag uppercase">React JS</h3>
+                        <p class="mt-4 opacity-30 max-w-xs text-xs md:text-sm italic">Interactive UI with seamless integration.</p>
+                    </div>
+                    <div class="reveal group">
+                        <span class="text-xs opacity-20 block mb-2">/ 04</span>
+                        <h3 class="text-4xl md:text-6xl font-bold tracking-tighter skill-tag uppercase">Architecture</h3>
+                        <p class="mt-4 opacity-30 max-w-xs text-xs md:text-sm italic">From binary logic to custom PC personalization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative md:h-[300vh]" id="horizontal-trigger">
+        <div class="md:sticky md:top-0 md:h-screen md:overflow-hidden">
+            <div class="horizontal-container" id="h-scroll">
+                
+                <div class="horizontal-item">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center w-full">
+                        <div class="aspect-square bg-white/5 overflow-hidden">
+                            <img src="https://picsum.photos/1000/1000?random=20" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <div>
+                            <span class="text-[10px] tracking-widest opacity-20 mb-4 block uppercase">Project Zero</span>
+                            <h2 class="text-5xl md:text-8xl font-black tracking-tighter uppercase mb-6 md:mb-8">NEXUS HUB</h2>
+                            <p class="opacity-40 max-w-sm text-sm">AI-powered data ecosystem for real-time management.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="horizontal-item">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center w-full">
+                        <div class="aspect-square bg-white/5 overflow-hidden md:order-2">
+                            <img src="https://picsum.photos/1000/1000?random=21" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <div class="md:text-right flex flex-col md:items-end">
+                            <span class="text-[10px] tracking-widest opacity-20 mb-4 block uppercase">Project One</span>
+                            <h2 class="text-5xl md:text-8xl font-black tracking-tighter uppercase mb-6 md:mb-8 italic">VOID CORE</h2>
+                            <p class="opacity-40 max-w-sm text-sm">Decentralized protocols for the future of web.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="horizontal-item">
+                    <h2 class="text-[20vw] md:text-[15vw] font-black tracking-tighter text-stroke uppercase">Legacy</h2>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 md:py-60 text-center border-t border-white/5 relative z-10">
+        <div class="container reveal">
+            <h2 class="text-[10px] tracking-[0.8em] opacity-20 mb-10 uppercase">Connect</h2>
+            <a href="mailto:godblesswitheus@gmail.com" class="text-2xl md:text-6xl font-black tracking-tighter hover:italic transition-all break-words px-4">
+                godblesswitheus@gmail.com
+            </a>
+            <div class="mt-20 md:mt-40 flex flex-wrap justify-center gap-8 md:gap-16 opacity-30 text-[10px] tracking-[0.5em] uppercase">
+                <a href="#" class="hover:text-white transition">Github</a>
+                <a href="#" class="hover:text-white transition">LinkedIn</a>
+                <a href="#" class="hover:text-white transition">Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-10 text-[8px] tracking-[0.6em] uppercase">
+        © 2026 God_Bless_Withe_Us
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 1.2 + 0.3;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.life = 1;
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; this.life -= 0.012; }
+            draw() {
+                ctx.fillStyle = `rgba(255,255,255,${this.life})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        const cursor = document.getElementById('cursor');
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+            if (Math.random() > 0.5) particles.push(new Particle(e.clientX, e.clientY));
+            
+            if (window.innerWidth > 768) {
+                document.querySelectorAll('.skill-tag').forEach(tag => {
+                    const rect = tag.getBoundingClientRect();
+                    const dx = e.clientX - (rect.left + rect.width / 2);
+                    const dy = e.clientY - (rect.top + rect.height / 2);
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 150) {
+                        tag.style.transform = `translate(${dx * 0.15}px, ${dy * 0.15}px)`;
+                    } else {
+                        tag.style.transform = `translate(0,0)`;
+                    }
+                });
+            }
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const hScroll = document.getElementById('h-scroll');
+        const trigger = document.getElementById('horizontal-trigger');
+        const progBar = document.getElementById('progress');
+
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            progBar.style.width = (scrollPercent * 100) + '%';
+
+            if (window.innerWidth > 768) {
+                const offsetTop = trigger.offsetTop;
+                const scrollY = window.scrollY;
+                const windowH = window.innerHeight;
+                if (scrollY >= offsetTop && scrollY <= offsetTop + windowH * 2) {
+                    const move = (scrollY - offsetTop) / (windowH * 2) * 200;
+                    hScroll.style.transform = `translateX(-${move}vw)`;
+                }
+            } else {
+                hScroll.style.transform = `none`;
+            }
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
